@@ -181,7 +181,7 @@ int main()
 					std::string name = manager.getName(num); //消す前に名前を取っておく
 
 					//ほんとに消していいか確認
-					std::cout << "「" << name << "」を削除しますか？(y/n)";
+					std::cout << "「" << name << "」を削除しますか？(y/n) >";
 					std::string answer;
 					std::getline(std::cin, answer);
 

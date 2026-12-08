@@ -6,7 +6,7 @@
 #include <Windows.h>
 
 const WORD COLOR_DEFAULT = 7;
-const WORD COLOR_GLAY = 8;
+const WORD COLOR_GRAY = 8;
 const WORD COLOR_RED = 12;
 const WORD COLOR_YELLOW = 14;
 
@@ -130,7 +130,7 @@ void TaskManager::show(bool onlyUndone) const
 		WORD color = COLOR_DEFAULT;
 		if (tasks[i].done)
 		{
-			color = COLOR_GLAY;
+			color = COLOR_GRAY;
 		}
 		else
 		{

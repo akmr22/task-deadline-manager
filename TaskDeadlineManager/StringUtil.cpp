@@ -40,7 +40,7 @@ std::string trim(const std::string& text)
 			break;
 		}
 	}
-		return result;
+	return result;
 }
 
 
