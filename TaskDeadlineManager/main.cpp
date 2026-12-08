@@ -77,7 +77,7 @@ int main()
 				continue;	//メニューに戻る
 			}
 			
-			// ★ 期限:Enterだけならキャンセル、変な値なら聞き直す
+			//期限:Enterだけならキャンセル、変な値なら聞き直す
 			bool cancelled = false;
 			//正しい日付になるまで聞き直す
 			while (true)
