@@ -145,10 +145,12 @@
   <ItemGroup>
     <ClCompile Include="DateUtil.cpp" />
     <ClCompile Include="main.cpp" />
+    <ClCompile Include="StringUtil.cpp" />
     <ClCompile Include="TaskManager.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="DateUtil.h" />
+    <ClInclude Include="StringUtil.h" />
     <ClInclude Include="Task.h" />
     <ClInclude Include="TaskManager.h" />
   </ItemGroup>

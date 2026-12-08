@@ -3,6 +3,7 @@
 #include "Task.h"
 #include "DateUtil.h"
 #include "TaskManager.h"
+#include "StringUtil.h"
 
 //数字を1つ読み込む関数　数字でなければ-1を返す
 int readNumber()
@@ -69,6 +70,7 @@ int main()
 			//課題名:Enterだけならキャンセル
 			std::cout << "課題名(Enterだけでキャンセル) >";
 			std::getline(std::cin, task.name);
+			task.name = trim(task.name);
 			if (task.name.empty())
 			{
 				std::cout << "キャンセルしました。" << std::endl;
@@ -225,6 +227,7 @@ int main()
 					std::cout << "新しい課題名(そのままならEnter) >";
 					std::string newName;
 					std::getline(std::cin, newName);
+					newName = trim(newName);
 					if (!newName.empty())
 					{
 						task.name = newName;
@@ -269,7 +272,7 @@ int main()
 
 			if (answer == "y" || answer == "Y" || answer == "ｙ" || answer == "Ｙ")
 			{
-				int removedCount = manager.remooveDone();
+				int removedCount = manager.removeDone();
 
 				if (removedCount == 0)
 				{
