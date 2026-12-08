@@ -116,7 +116,6 @@ int main()
 		}
 		else if (input == "3")
 		{
-			manager.show();
 			//課題を完了にする
 			if (manager.isEmpty())
 			{
@@ -144,7 +143,7 @@ int main()
 
 					manager.toggleDone(num);
 
-					if (manager.getTask(num).done)
+					if (willBeDone)
 					{
 						std::cout << name << " を完了にしました。" << std::endl;
 					}	
