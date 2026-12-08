@@ -56,6 +56,7 @@ int main()
 		std::cout << "4: 課題を削除する" << std::endl;
 		std::cout << "5: 課題を編集する" << std::endl;
 		std::cout << "6: 未完了の課題だけ表示" << std::endl;
+		std::cout << "7: 完了済みをまとめて削除" << std::endl;
 		std::cout << "0: 終了" << std::endl;
 		std::cout << "番号 >";
 		std::getline(std::cin, input);
@@ -259,13 +260,39 @@ int main()
 		{
 			manager.show(true);
 		}
+		else if (input == "7")
+		{
+			//完了済みをまとめて削除(消す前に確認)
+			std::cout << "完了済みの課題をすべて削除しますか？(y/n) > ";
+			std::string answer;
+			std::getline(std::cin, answer);
+
+			if (answer == "y" || answer == "Y" || answer == "ｙ" || answer == "Ｙ")
+			{
+				int removedCount = manager.remooveDone();
+
+				if (removedCount == 0)
+				{
+					std::cout << "完了済みの課題はありません。" << std::endl;
+				}
+				else
+				{
+					std::cout << removedCount << " 件削除しました。" << std::endl;
+				}
+			}
+			else
+			{
+				std::cout << "キャンセルしました。" << std::endl;
+			}
+
+		}
 		else if (input == "0")
 		{
 			break;
 		}
 		else
 		{
-			std::cout << "0～6の番号を入力してください。" << std::endl;
+			std::cout << "0～7の番号を入力してください。" << std::endl;
 		}
 	}
 

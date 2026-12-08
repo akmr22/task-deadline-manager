@@ -288,3 +288,26 @@ void TaskManager::remove(int num)
 	tasks.erase(tasks.begin() + (num - 1));
 	save();
 }
+
+int TaskManager::removeDone()
+{
+	//未完了の課題だけを新しいリストに集める
+	std::vector<Task> remaining;
+	for (size_t i = 0; i < tasks.size(); i++)
+	{
+		if (!tasks[i].done)
+		{
+			remaining.push_back(tasks[i]);
+		}
+	}
+
+	int removedCount = static_cast<int>(tasks.size() - remaining.size());
+
+	tasks = remaining; //未完了だけのリストに置き換える
+
+	if (removedCount > 0)
+	{
+		save();
+	}
+	return removedCount;
+}
